@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KANAJI — Spoke to Hub Farmer Link</title>
+  <style>
+    :root {
+      --bg-cream: #fcfaf6;
+      --surface-white: #ffffff;
+      --hibiscus-red: #7a1c24;
+      --hibiscus-dark: #541117;
+      --gold-accent: #b88a3b;
+      --gold-light: #f4ebd9;
+      --text-dark: #1f2421;
+      --text-muted: #525b56;
+      --border-soft: #e6dfd3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background-color: var(--surface-white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1.1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--hibiscus-red);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--gold-accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: normal;
+      display: block;
+    }
+
+    nav a {
+      color: var(--text-dark);
+      text-decoration: none;
+      margin-left: 1.75rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--hibiscus-red);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--gold-light);
+      color: #785518;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 1.25rem;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--hibiscus-red);
+      color: #ffffff;
+      padding: 0.85rem 1.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--hibiscus-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-white);
+      color: var(--text-dark);
+      border: 1px solid var(--border-soft);
+      padding: 0.85rem 1.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Stats Bar */
+    .stats {
+      max-width: 1000px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .stat-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--gold-accent);
+      border-radius: 8px;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--hibiscus-red);
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Problem Statement Banner */
+    .problem-section {
+      background-color: var(--hibiscus-red);
+      color: #ffffff;
+      padding: 4rem 1.5rem;
+    }
+
+    .problem-container {
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .problem-container h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #fdf8ee;
+    }
+
+    .problem-container p {
+      font-size: 1.1rem;
+      color: #f3e4e5;
+      line-height: 1.7;
+    }
+
+    /* How It Works (4 Steps) */
+    .section {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.1rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 1.75rem;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold-accent);
+      background-color: var(--gold-light);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.85rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-dark);
+    }
+
+    .step-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Products Showcase */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-img-wrap {
+      background-color: #f7f3eb;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .product-img-wrap img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .product-info {
+      padding: 1.75rem;
+    }
+
+    .product-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-accent);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .product-info h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.65rem;
+      color: var(--hibiscus-red);
+    }
+
+    .product-info p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #1f2421;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    footer .footer-brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      color: #a0aec0;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2rem; }
+      header { flex-direction: column; gap: 0.75rem; }
+      nav a { margin: 0 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">
+      KANAJI
+      <span>Spoke to Hub Farmer Link</span>
+    </a>
+    <nav>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#products">Our Products</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="badge">Decentralized Agro-processing · Lusaka, Zambia</div>
+    <h1>Process where it grows. Sell where it's needed.</h1>
+    <p>
+      KANAJI builds the missing middle between smallholder farmers and local shops. We link 6 village spokes around Lusaka to a central processing hub—turning local harvests into healthy, shelf-ready drinks and snacks while keeping jobs and value in the community.
+    </p>
+    <div class="cta-group">
+      <a href="#products" class="btn-primary">Explore Hub Products</a>
+      <a href="#how-it-works" class="btn-secondary">How the Network Works</a>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-number">142</div>
+      <div class="stat-label">Registered farmers preparing fields</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Village spokes around Lusaka</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">24,000</div>
+      <div class="stat-label">Daily unit planned hub capacity</div>
+    </div>
+  </section>
+
+  <section class="problem-section">
+    <div class="problem-container">
+      <h2>Zambia grows the food. The value leaks in the middle.</h2>
+      <p>
+        Smallholder farmers sell raw produce at the farm gate for whatever a passing trader offers, while local shops buy processed goods trucked in from far away. Meanwhile, sugary drinks and single-use plastic bottles harm public health and pollute our inland waters.
+      </p>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="section">
+    <div class="section-header">
+      <h2>From Village Spoke to Local Shelf</h2>
+      <p>A transparent, four-step supply chain built with Lusaka farming communities.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <h3>Grow &amp; Process at the Spoke</h3>
+        <p>
+          Farmers across our 6 Lusaka spokes grow roselle, sorghum, citrus, spices, and sweet potatoes, fermenting roselle leaves right at the spoke before collection.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <h3>Shared Weekly Collection</h3>
+        <p>
+          A shared truck collects on a fixed weekly route so no farmer pays for transport alone.
+        </p>
+      </div>
+
+      <div class="step-card">HTML changes manually
